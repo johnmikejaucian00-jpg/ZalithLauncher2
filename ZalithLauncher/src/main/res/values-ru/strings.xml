@@ -107,6 +107,7 @@
     <string name="download_game_failed_to_get_versions">Не удалось получить версию: %s. Нажмите для повторной попытки.</string>
     <string name="download_game_type_release">Релизы</string>
     <string name="download_game_type_snapshot">Снапшоты</string>
+    <string name="download_game_type_rust_edition">Rust Edition</string>
     <string name="download_game_type_old">Древние версии</string>
     <string name="download_game_type_old_alpha">Альфа</string>
     <string name="download_game_type_old_beta">Бета</string>

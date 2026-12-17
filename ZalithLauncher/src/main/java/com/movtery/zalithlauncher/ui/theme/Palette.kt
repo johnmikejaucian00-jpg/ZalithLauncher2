@@ -23,6 +23,7 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
 
@@ -44,6 +45,7 @@ fun cardColor(
     influencedByBackground: Boolean = true
 ): Color = influencedByBackgroundColor(
     color = MaterialTheme.colorScheme.surfaceBright,
+    influencedAlpha = LauncherSettings.launcherBackgroundOpacity.state / 100f * 0.46f,
     enabled = influencedByBackground
 )
 @Composable

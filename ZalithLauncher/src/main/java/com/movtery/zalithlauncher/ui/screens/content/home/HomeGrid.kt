@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.res.painterResource
@@ -68,6 +69,8 @@ import com.movtery.cardgrid.ui.CardGrid
 import com.movtery.cardgrid.ui.CardGridAutoScroll
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.ui.components.liquidGlassReflection
+import com.movtery.zalithlauncher.ui.components.liquidGlassSurface
 import com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager
 import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardSettingsHost
@@ -234,6 +237,7 @@ fun HomeGrid(
                         color = cardColor(),
                         enabled = true
                     )
+                        .liquidGlassReflection()
                 },
             )
         }
@@ -297,11 +301,17 @@ private fun AdjustingBar(
     }
 
     Surface(
-        modifier = Modifier.padding(all = 3.dp),
+        modifier = Modifier
+            .padding(all = 3.dp)
+            .liquidGlassSurface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                tintOpacity = 0.48f,
+                shadowElevation = 3.dp
+            ),
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        color = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        shadowElevation = 3.dp
     ) {
         Row(
             modifier = Modifier.padding(all = 6.dp),

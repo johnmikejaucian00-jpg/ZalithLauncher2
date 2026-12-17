@@ -22,6 +22,8 @@ import com.movtery.zalithlauncher.game.versioninfo.AprilFoolsVersion
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftVersion
 import com.movtery.zalithlauncher.game.versioninfo.allAprilFools
 
+private val rustEditionVersionIds = setOf("26.3", "26.4")
+
 /**
  * 将 [VersionManifest.Version] 列表映射为 [MinecraftVersion] 列表
  */
@@ -29,10 +31,14 @@ fun List<VersionManifest.Version>.mapVersion(): List<MinecraftVersion> {
     return this.map { version ->
         //检查其是否为愚人节版
         val aprilFoolsVersion = allAprilFools.find { it.version.equals(version.id, ignoreCase = true) }
+        val isRustEdition = version.id in rustEditionVersionIds
 
         MinecraftVersion(
             version = version,
-            type = checkVersionType(version.type, aprilFoolsVersion),
+            type = when {
+                isRustEdition -> MinecraftVersion.Type.RustEdition
+                else -> checkVersionType(version.type, aprilFoolsVersion)
+            },
             summary = aprilFoolsVersion?.type?.summary, //暂时仅为愚人节版提供描述
             urlSuffix = aprilFoolsVersion?.type?.urlSuffix
         )
@@ -49,10 +55,10 @@ fun checkVersionType(
     //检查其是否为愚人节版
     val aprilFoolsVersion = allAprilFools.find { it.version.equals(versionId, ignoreCase = true) }
 
-    return checkVersionType(
-        type = type,
-        aprilFoolsVersion = aprilFoolsVersion
-    )
+    return when {
+        versionId in rustEditionVersionIds -> MinecraftVersion.Type.RustEdition
+        else -> checkVersionType(type = type, aprilFoolsVersion = aprilFoolsVersion)
+    }
 }
 
 private fun checkVersionType(
@@ -78,12 +84,14 @@ private fun checkVersionType(
  * @param release 如果该版本为正式版，则返回它的值
  * @param snapshot 如果该版本为快照版，则返回它的值
  * @param aprilFools 如果该版本为愚人节版，则返回它的值
+ * @param rustEdition 如果该版本为 Rust Edition，则返回它的值
  * @param old 如果该版本为远古版，则返回它的值
  */
 fun MinecraftVersion.isType(
     release: Boolean,
     snapshot: Boolean,
     aprilFools: Boolean,
+    rustEdition: Boolean,
     old: Boolean
 ) = when (type) {
     MinecraftVersion.Type.Release -> release
@@ -91,5 +99,6 @@ fun MinecraftVersion.isType(
     MinecraftVersion.Type.OldBeta -> old
     MinecraftVersion.Type.OldAlpha -> old
     MinecraftVersion.Type.AprilFools -> aprilFools
+    MinecraftVersion.Type.RustEdition -> rustEdition
     MinecraftVersion.Type.Unknown -> old //未知版本，默认归类到远古版
 }

@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -66,6 +67,7 @@ import com.movtery.layer_controller.observable.ObservableJoystickStyle
 import com.movtery.layer_controller.observable.ObservableNormalData
 import com.movtery.layer_controller.observable.ObservableTranslatableString
 import com.movtery.layer_controller.observable.ObservableWidget
+import com.movtery.layer_controller.observable.clickEventsProvider
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.EdgeDirection
 import com.movtery.zalithlauncher.ui.components.MarqueeText
@@ -110,6 +112,7 @@ fun EditWidgetDialog(
     onDelete: (ObservableWidget, ObservableControlLayer) -> Unit,
     onClone: (ObservableWidget, ObservableControlLayer) -> Unit,
     onEditWidgetText: (ObservableTranslatableString) -> Unit,
+    prepareButtonStyle: (ObservableNormalData) -> ObservableButtonStyle,
     switchControlLayers: (ObservableClickEventsProvider, ClickEvent.Type) -> Unit,
     sendText: (ObservableClickEventsProvider) -> Unit,
     openStyleList: () -> Unit,
@@ -126,6 +129,7 @@ fun EditWidgetDialog(
     ) {
         val backStack = rememberTitledNavBackStack(EditWidgetCategory.Info)
         var dialogTransparent by remember { mutableStateOf(EditWidgetDialogState.OPAQUE) }
+        var showAdvancedEditor by remember(data) { mutableStateOf(false) }
 
         val alpha by animateFloatAsState(
             dialogTransparent.alpha
@@ -152,6 +156,7 @@ fun EditWidgetDialog(
             }
 
             if (data != null) {
+                val normalData = data.data as? ObservableNormalData
                 val categories = remember(data) {
                     when (data.data) {
                         is ObservableNormalData -> editWidgetCategories
@@ -162,7 +167,16 @@ fun EditWidgetDialog(
 
                 Surface(
                     modifier = Modifier
-                        .fillMaxWidth(0.75f)
+                        .then(
+                            if (normalData != null) {
+                                Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .widthIn(max = 360.dp)
+                                    .fillMaxWidth()
+                            } else {
+                                Modifier.fillMaxWidth(0.75f)
+                            }
+                        )
                         .fillMaxHeight()
                         .padding(all = 16.dp),
                     shadowElevation = 3.dp,
@@ -175,43 +189,56 @@ fun EditWidgetDialog(
                             .fillMaxSize()
                             .padding(horizontal = 4.dp)
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                        ) {
-                            EditWidgetTabLayout(
-                                modifier = Modifier.fillMaxHeight(),
-                                items = categories,
-                                currentKey = backStack.lastOrNull(),
-                                navigateTo = { key ->
-                                    backStack.clearWith(key)
-                                }
+                        if (normalData != null && !showAdvancedEditor) {
+                            LegacyButtonEditor(
+                                modifier = Modifier.weight(1f),
+                                data = normalData,
+                                style = styles.firstOrNull { it.uuid == normalData.buttonStyle },
+                                prepareStyle = { prepareButtonStyle(normalData) },
+                                switchControlLayers = { button, type ->
+                                    switchControlLayers(clickEventsProvider(button), type)
+                                },
+                                sendText = sendText
                             )
-
-                            EditWidgetNavigation(
+                        } else {
+                            Row(
                                 modifier = Modifier
+                                    .fillMaxWidth()
                                     .weight(1f)
-                                    .fillMaxHeight(),
-                                backStack = backStack,
-                                data = data.data,
-                                styles = styles,
-                                joystickStyles = joystickStyles,
-                                switchControlLayers = switchControlLayers,
-                                sendText = sendText,
-                                openStyleList = openStyleList,
-                                openJoystickStyleList = openJoystickStyleList,
-                                onEditWidgetText = onEditWidgetText,
-                                onPreviewRequested = {
-                                    if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
-                                    dialogTransparent = EditWidgetDialogState.SEMI_TRANSPARENT
-                                },
-                                onDismissRequested = {
-                                    if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
-                                    dialogTransparent = EditWidgetDialogState.OPAQUE
-                                },
-                                onEditJoystickEvents = onEditJoystickEvents,
-                            )
+                            ) {
+                                EditWidgetTabLayout(
+                                    modifier = Modifier.fillMaxHeight(),
+                                    items = categories,
+                                    currentKey = backStack.lastOrNull(),
+                                    navigateTo = { key ->
+                                        backStack.clearWith(key)
+                                    }
+                                )
+
+                                EditWidgetNavigation(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight(),
+                                    backStack = backStack,
+                                    data = data.data,
+                                    styles = styles,
+                                    joystickStyles = joystickStyles,
+                                    switchControlLayers = switchControlLayers,
+                                    sendText = sendText,
+                                    openStyleList = openStyleList,
+                                    openJoystickStyleList = openJoystickStyleList,
+                                    onEditWidgetText = onEditWidgetText,
+                                    onPreviewRequested = {
+                                        if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
+                                        dialogTransparent = EditWidgetDialogState.SEMI_TRANSPARENT
+                                    },
+                                    onDismissRequested = {
+                                        if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
+                                        dialogTransparent = EditWidgetDialogState.OPAQUE
+                                    },
+                                    onEditJoystickEvents = onEditJoystickEvents,
+                                )
+                            }
                         }
                         //底部操作栏
                         Row(
@@ -220,16 +247,35 @@ fun EditWidgetDialog(
                                 .fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            if (dialogTransparent != EditWidgetDialogState.SEMI_TRANSPARENT) {
-                                Button(
-                                    onClick = {
-                                        dialogTransparent = dialogTransparent.nextByUser()
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (dialogTransparent != EditWidgetDialogState.SEMI_TRANSPARENT) {
+                                    Button(
+                                        onClick = {
+                                            dialogTransparent = dialogTransparent.nextByUser()
+                                        }
+                                    ) {
+                                        MarqueeText(text = stringResource(dialogTransparent.buttonText))
                                     }
-                                ) {
-                                    MarqueeText(text = stringResource(dialogTransparent.buttonText))
                                 }
-                                Spacer(Modifier.width(16.dp))
-                            } else {
+                                if (normalData != null) {
+                                    FilledTonalButton(
+                                        onClick = {
+                                            showAdvancedEditor = !showAdvancedEditor
+                                        }
+                                    ) {
+                                        MarqueeText(
+                                            text = stringResource(
+                                                if (showAdvancedEditor) {
+                                                    R.string.control_editor_edit_button_legacy
+                                                } else {
+                                                    R.string.control_editor_edit_button_advanced
+                                                }
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                            if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT && normalData == null) {
                                 //占位用，防止右侧按钮向左靠齐
                                 Spacer(Modifier)
                             }

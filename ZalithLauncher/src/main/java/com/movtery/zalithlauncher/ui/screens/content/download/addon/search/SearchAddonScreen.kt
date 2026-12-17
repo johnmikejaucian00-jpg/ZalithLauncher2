@@ -140,7 +140,9 @@ private class SearchScreenViewModel(
                 else -> allVersions.filter {
                     it.version.id.contains(version) &&
                             //CurseForge只能使用正式版进行过滤
-                            (searchPlatform != Platform.CURSEFORGE || it.type == MinecraftVersion.Type.Release)
+                            (searchPlatform != Platform.CURSEFORGE ||
+                                    it.type == MinecraftVersion.Type.Release ||
+                                    it.type == MinecraftVersion.Type.RustEdition)
                 }.map { it.version.id }.take(20) //仅展示20个搜索结果
             }
             withContext(Dispatchers.Main) {

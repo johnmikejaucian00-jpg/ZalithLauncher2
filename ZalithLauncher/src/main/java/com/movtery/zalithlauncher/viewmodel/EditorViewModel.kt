@@ -27,6 +27,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.movtery.layer_controller.data.ButtonStyle
+import com.movtery.layer_controller.data.DefaultButtonStyle
 import com.movtery.layer_controller.data.HideLayerWhen
 import com.movtery.layer_controller.data.JoystickStyle
 import com.movtery.layer_controller.data.cloneNew
@@ -152,7 +153,7 @@ class EditorViewModel : ViewModel() {
         selectedWidget = SelectedWidgetData(data, layer)
         if (current == data) {
             //选中后再点击一次，打开编辑菜单
-            editorOperation = EditorOperation.SelectButton
+            openWidgetEditor()
         }
     }
 
@@ -160,9 +161,31 @@ class EditorViewModel : ViewModel() {
      * 打开当前选中控件的编辑器
      */
     fun openWidgetEditor() {
-        if (selectedWidget != null) {
-            editorOperation = EditorOperation.SelectButton
+        if (selectedWidget == null) return
+        editorOperation = EditorOperation.SelectButton
+    }
+
+    /**
+     * Legacy buttons own their appearance. Split shared styles before editing so that
+     * changing one button does not alter other widgets using the same style.
+     */
+    fun prepareButtonStyle(button: ObservableNormalData): ObservableButtonStyle {
+        val currentStyle = observableLayout.styles.value.firstOrNull { it.uuid == button.buttonStyle }
+        val isShared = currentStyle != null && observableLayout.layers.value.any { layer ->
+            layer.normalButtons.value.any { it !== button && it.buttonStyle == currentStyle.uuid } ||
+                    layer.textBoxes.value.any { it.buttonStyle == currentStyle.uuid }
         }
+        if (currentStyle != null && !isShared) return currentStyle
+
+        val style = (currentStyle?.pack() ?: DefaultButtonStyle).cloneNew()
+        val styleData = if (currentStyle == null) {
+            style.copy(name = button.text.default.ifBlank { style.name })
+        } else {
+            style
+        }
+        observableLayout.addStyle(styleData)
+        button.buttonStyle = styleData.uuid
+        return observableLayout.styles.value.first { it.uuid == styleData.uuid }
     }
 
     /**

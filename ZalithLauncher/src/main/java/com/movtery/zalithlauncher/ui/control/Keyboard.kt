@@ -65,6 +65,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.movtery.inputmap.keycodes.ControlEventKeycode
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.AppDialog
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.control.gamepad.SPECIAL_KEY_MOUSE_SCROLL_DOWN
 import com.movtery.zalithlauncher.ui.control.gamepad.SPECIAL_KEY_MOUSE_SCROLL_UP
@@ -483,7 +484,8 @@ private fun KeyboardNavDialog(
                 //顶贴标签栏
                 SecondaryTabRow(
                     selectedTabIndex = selectedTabIndex,
-                    containerColor = cardTitleColor()
+                    containerColor = cardTitleColor(),
+                    indicator = { GlassTabIndicator(selectedTabIndex) }
                 ) {
                     tabs.forEachIndexed { index, item ->
                         Tab(

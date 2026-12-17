@@ -654,7 +654,6 @@ fun ZalithLauncherTheme(
             }
         }
     }
-
     var currentDarkTheme by remember { mutableStateOf(darkTheme) }
     var currentDisplayScheme by remember { mutableStateOf(targetColorScheme) }
 

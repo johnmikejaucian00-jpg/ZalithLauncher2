@@ -71,6 +71,7 @@ import com.movtery.layer_controller.layout.RendererStyleBox
 import com.movtery.layer_controller.observable.ObservableButtonStyle
 import com.movtery.layer_controller.observable.ObservableStyleConfig
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
 import com.movtery.zalithlauncher.ui.components.SingleLineTextCheck
@@ -228,7 +229,8 @@ fun EditButtonStyleDialog(
                                     //顶贴标签栏
                                     SecondaryTabRow(
                                         selectedTabIndex = selectedTabIndex,
-                                        containerColor = cardColor(false)
+                                        containerColor = cardColor(false),
+                                        indicator = { GlassTabIndicator(selectedTabIndex) }
                                     ) {
                                         tabs.forEachIndexed { index, item ->
                                             Tab(

@@ -47,6 +47,7 @@ import com.movtery.layer_controller.observable.joystickDirectionEventsProvider
 import com.movtery.layer_controller.observable.joystickLockEventsProvider
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.AppDialog
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.rememberDialogMaxHeight
 import com.movtery.zalithlauncher.ui.components.verticalScrollWithBar
@@ -409,7 +410,8 @@ private fun JoystickLauncherEventDialog(
 
                 SecondaryTabRow(
                     selectedTabIndex = selectedTabIndex,
-                    containerColor = cardColor(false)
+                    containerColor = cardColor(false),
+                    indicator = { GlassTabIndicator(selectedTabIndex) }
                 ) {
                     tabs.forEachIndexed { index, titleRes ->
                         Tab(

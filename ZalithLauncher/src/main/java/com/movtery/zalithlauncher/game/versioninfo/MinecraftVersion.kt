@@ -62,6 +62,8 @@ class MinecraftVersion(
          */
         AprilFools,
 
+        RustEdition,
+
         Unknown
     }
 }

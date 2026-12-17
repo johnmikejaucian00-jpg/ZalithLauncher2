@@ -19,11 +19,9 @@
 package com.movtery.zalithlauncher.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +29,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -40,11 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.ui.screens.content.elements.DisabledAlpha
@@ -78,38 +75,31 @@ fun TextRailItem(
     backgroundColor: Color = MaterialTheme.colorScheme.secondaryContainer,
     selectedContentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
     unselectedContentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    role: Role? = null,
 ) {
     val animationProgress by animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
-        animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing),
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = 520f),
         label = "SelectionAnimation"
     )
 
     Box(
         modifier = modifier
             .clip(shape)
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled, role = role, onClick = onClick)
             .alpha(if (enabled) 1f else DisabledAlpha)
     ) {
-        //背景扩散动画
-        Canvas(
-            modifier = Modifier
-                .matchParentSize()
-                .alpha(animationProgress)
-        ) {
-            val maxWidth = size.width
-            val minWidth = 0f
-            val currentWidth = minWidth + (maxWidth - minWidth) * animationProgress
-
-            val left = (maxWidth - currentWidth) / 2
-
-            //绘制胶囊形状背景
-            drawRoundRect(
-                color = backgroundColor,
-                topLeft = Offset(left, 0f),
-                size = Size(currentWidth, size.height),
-                cornerRadius = CornerRadius(size.height / 2, size.height / 2)
+        if (animationProgress > 0.001f) {
+            GlassPillIndicator(
+                modifier = Modifier
+                    .matchParentSize()
+                    .graphicsLayer {
+                        scaleX = animationProgress
+                        alpha = animationProgress
+                    },
+                shape = shape,
+                color = backgroundColor
             )
         }
 

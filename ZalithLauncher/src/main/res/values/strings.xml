@@ -304,6 +304,18 @@
     <string name="unpack_screen_jna">Enables Minecraft to directly call low-level OS functions</string>
     <!-- Launch button on the home screen; also the title of the final launch step -->
     <string name="main_launch_game">Launch</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_textures">Textures</string>
+    <string name="home_nav_mods">Mods</string>
+    <string name="home_nav_controls">Controls</string>
+    <string name="home_nav_folders">Folders</string>
+    <string name="home_nav_account">Account</string>
+    <string name="home_nav_logout">Log Out</string>
+    <string name="home_logout_confirm_title">Log Out</string>
+    <string name="home_logout_confirm_message">Remove %s from this launcher? This does not delete your account.</string>
+    <string name="home_minecraft_version">Minecraft version</string>
+    <string name="home_version_select">Select Minecraft version</string>
+    <string name="home_launch_game">Launch Game</string>
     <!-- Title of the launch step that scans the installed mods -->
     <string name="launch_check_environment">Checking game environment</string>
     <!-- Title of the side panel listing running download and install tasks -->
@@ -332,6 +344,8 @@
     <string name="download_game_type_snapshot">Snapshot</string>
     <!-- Toggleable filter chip on the game version selection screen for April Fools versions -->
     <string name="download_game_type_april_fools">April Fools</string>
+    <!-- Toggleable filter chip on the game version selection screen for Rust Edition versions -->
+    <string name="download_game_type_rust_edition">Rust Edition</string>
     <!-- Toggleable filter chip on the game version selection screen for old versions -->
     <string name="download_game_type_old">Old Version</string>
     <!-- Subsection label for Alpha versions on the game version selection screen -->
@@ -2460,8 +2474,14 @@
     <string name="control_editor_edit_layer_default">New Control Layer</string>
     <!-- Default text of a newly added button widget -->
     <string name="control_editor_edit_button_default">Button</string>
+    <!-- Button label field in the legacy editor; Unicode symbols can be used as glyphs -->
+    <string name="control_editor_edit_button_name">Button name / symbol</string>
     <!-- Default text of a newly added text box widget -->
     <string name="control_editor_edit_text_default">Text Box</string>
+    <!-- Switch from the legacy button editor to the full ZL2 editor -->
+    <string name="control_editor_edit_button_advanced">Advanced button settings</string>
+    <!-- Return to the legacy button editor -->
+    <string name="control_editor_edit_button_legacy">Button settings</string>
     <!-- Tab label of the text widget editor; also the item opening its text edit dialog -->
     <string name="control_editor_edit_text">Edit Text</string>
     <!-- Field label for the default text in the widget text edit dialog -->

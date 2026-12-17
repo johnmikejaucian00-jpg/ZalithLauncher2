@@ -23,15 +23,18 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.movtery.zalithlauncher.ui.base.FullScreenAppCompatActivity
+import com.movtery.zalithlauncher.ui.theme.cardColor
 
 private fun DialogProperties.toFullSpanProperties(): DialogProperties = DialogProperties(
     dismissOnBackPress = dismissOnBackPress,
@@ -69,11 +72,11 @@ fun AppAlertDialog(
     title: @Composable (() -> Unit)? = null,
     text: @Composable (() -> Unit)? = null,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = AlertDialogDefaults.containerColor,
+    containerColor: Color = cardColor(false).copy(alpha = 0.96f),
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     titleContentColor: Color = AlertDialogDefaults.titleContentColor,
     textContentColor: Color = AlertDialogDefaults.textContentColor,
-    tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
+    tonalElevation: Dp = 6.dp,
     properties: DialogProperties = DialogProperties()
 ) {
     AlertDialog(
@@ -82,7 +85,11 @@ fun AppAlertDialog(
             DialogFullScreenEffect()
             confirmButton()
         },
-        modifier = modifier,
+        modifier = modifier.border(
+            width = 1.dp,
+            color = Color.White.copy(alpha = 0.12f),
+            shape = shape
+        ),
         dismissButton = dismissButton,
         icon = icon,
         title = title,

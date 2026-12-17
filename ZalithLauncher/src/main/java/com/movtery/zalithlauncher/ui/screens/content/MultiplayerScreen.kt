@@ -61,6 +61,7 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.AnimatedRow
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.NotificationCheck
 import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
@@ -341,7 +342,8 @@ private fun TutorialMenu(
                 color = cardTitleColor(),
                 influencedAlpha = 0.5f * (LauncherSettings.launcherBackgroundOpacity.state.toFloat() / 100f)
             ),
-            selectedTabIndex = selectedTabIndex
+            selectedTabIndex = selectedTabIndex,
+            indicator = { GlassTabIndicator(selectedTabIndex) }
         ) {
             tabs.forEachIndexed { index, item ->
                 Tab(

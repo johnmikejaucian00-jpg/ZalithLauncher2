@@ -71,6 +71,7 @@ import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.DualMenuSubscreen
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.IntInputField
 import com.movtery.zalithlauncher.ui.components.MenuListLayout
 import com.movtery.zalithlauncher.ui.components.MenuSliderLayout
@@ -140,6 +141,7 @@ fun GameMenuSubscreen(
                     edgePadding = 0.dp,
                     minTabWidth = 58.dp,
                     containerColor = cardTitleColor(),
+                    indicator = { GlassTabIndicator(controlMenuTabIndex) }
                 ) {
                     controlTabs.forEachIndexed { index, iconTab ->
                         Tab(

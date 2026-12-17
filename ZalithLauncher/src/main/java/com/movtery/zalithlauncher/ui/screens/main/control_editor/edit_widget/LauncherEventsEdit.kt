@@ -104,6 +104,24 @@ fun LauncherEventsEdit(
     onSendText: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    Column(
+        modifier = Modifier
+            .verticalScrollWithBar(rememberScrollState())
+            .then(modifier)
+    ) {
+        LauncherEventsContent(
+            provider = provider,
+            onSendText = onSendText
+        )
+    }
+}
+
+@Composable
+fun LauncherEventsContent(
+    provider: ObservableClickEventsProvider,
+    onSendText: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     var eventData by remember { mutableStateOf(LauncherEventState()) }
 
     LaunchedEffect(provider.clickEvents) {
@@ -115,9 +133,7 @@ fun LauncherEventsEdit(
     }
 
     Column(
-        modifier = Modifier
-            .verticalScrollWithBar(rememberScrollState())
-            .then(modifier),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // 切换输入法

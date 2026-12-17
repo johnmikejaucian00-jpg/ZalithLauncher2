@@ -64,6 +64,7 @@ import com.movtery.layer_controller.observable.ObservableJoystickStyleConfig
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.unit.toFloatRange
 import com.movtery.zalithlauncher.ui.components.MarqueeText
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
 import com.movtery.zalithlauncher.ui.components.SingleLineTextCheck
 import com.movtery.zalithlauncher.ui.screens.main.control_editor.InfoLayoutColorItem
@@ -196,7 +197,8 @@ fun EditJoystickStyleDialog(
                             } else {
                                 SecondaryTabRow(
                                     selectedTabIndex = selectedTabIndex,
-                                    containerColor = cardColor(false)
+                                    containerColor = cardColor(false),
+                                    indicator = { GlassTabIndicator(selectedTabIndex) }
                                 ) {
                                     tabs.forEachIndexed { index, item ->
                                         Tab(

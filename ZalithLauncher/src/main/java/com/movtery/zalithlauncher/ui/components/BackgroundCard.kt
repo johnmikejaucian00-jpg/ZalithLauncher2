@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.UiComposable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.LauncherSettings
@@ -42,12 +43,21 @@ import com.movtery.zalithlauncher.ui.theme.onCardColor
 
 @Composable
 private fun flatCardElevation() = CardDefaults.cardElevation(
-    defaultElevation = 0.dp,
-    pressedElevation = 0.dp,
-    focusedElevation = 0.dp,
-    hoveredElevation = 0.dp,
-    draggedElevation = 0.dp,
+    defaultElevation = 1.dp,
+    pressedElevation = 3.dp,
+    focusedElevation = 2.dp,
+    hoveredElevation = 2.dp,
+    draggedElevation = 3.dp,
     disabledElevation = 0.dp
+)
+
+private val glassCardBorder = BorderStroke(
+    1.dp,
+    Brush.verticalGradient(
+        0f to Color.White.copy(alpha = 0.28f),
+        0.5f to Color.White.copy(alpha = 0.07f),
+        1f to Color(0xFFB58BFF).copy(alpha = 0.16f)
+    )
 )
 
 /**
@@ -65,7 +75,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = null,
+    border: BorderStroke? = glassCardBorder,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -76,7 +86,9 @@ fun BackgroundCard(
         border = border,
     ) {
         Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+            modifier = Modifier
+                .backgroundGlass(blur, colors.containerColor, influencedByBackground)
+                .liquidGlassReflection(),
             content = content
         )
     }
@@ -98,7 +110,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = null,
+    border: BorderStroke? = glassCardBorder,
     onClick: () -> Unit,
     enabled: Boolean = true,
     content: @Composable @UiComposable ColumnScope.() -> Unit
@@ -113,7 +125,9 @@ fun BackgroundCard(
         enabled = enabled,
     ) {
         Column(
-            modifier = Modifier.backgroundGlass(blur, colors.containerColor, influencedByBackground),
+            modifier = Modifier
+                .backgroundGlass(blur, colors.containerColor, influencedByBackground)
+                .liquidGlassReflection(),
             content = content
         )
     }
@@ -145,7 +159,9 @@ fun CardTitleLayout(
             contentColor = contentColor,
         ) {
             Column(
-                modifier = Modifier.backgroundGlass(blur, color, influencedByBackground),
+                modifier = Modifier
+                    .backgroundGlass(blur, color, influencedByBackground)
+                    .liquidGlassReflection(),
                 content = content
             )
         }

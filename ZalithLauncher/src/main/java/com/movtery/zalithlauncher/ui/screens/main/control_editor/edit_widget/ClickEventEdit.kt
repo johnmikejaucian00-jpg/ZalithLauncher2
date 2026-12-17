@@ -46,6 +46,7 @@ import com.movtery.layer_controller.observable.clickEventsProvider
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.MarqueeText
+import com.movtery.zalithlauncher.ui.components.GlassTabIndicator
 import com.movtery.zalithlauncher.ui.components.verticalScrollWithBar
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import com.movtery.zalithlauncher.ui.screens.main.control_editor.InfoLayoutSwitchItem
@@ -89,7 +90,8 @@ fun EditWidgetClickEvent(
             //顶贴标签栏
             SecondaryTabRow(
                 selectedTabIndex = selectedTabIndex,
-                containerColor = cardColor(false)
+                containerColor = cardColor(false),
+                indicator = { GlassTabIndicator(selectedTabIndex) }
             ) {
                 tabs.forEachIndexed { index, item ->
                     Tab(

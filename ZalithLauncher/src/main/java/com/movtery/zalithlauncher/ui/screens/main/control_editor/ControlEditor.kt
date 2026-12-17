@@ -289,6 +289,7 @@ fun BoxWithConstraintsScope.ControlEditor(
                 viewModel.requestCloneWidget(data, layer)
             },
             onEditWidgetText = viewModel::editWidgetText,
+            prepareButtonStyle = viewModel::prepareButtonStyle,
             switchControlLayers = { data, type ->
                 viewModel.switchLayersVisibility(data, type)
             },

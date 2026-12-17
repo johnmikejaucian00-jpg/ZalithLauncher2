@@ -131,6 +131,7 @@ private data class VersionFilter(
     val release: Boolean = true,
     val snapshot: Boolean = false,
     val aprilFools: Boolean = false,
+    val rustEdition: Boolean = false,
     val old: Boolean = false,
     val id: String = ""
 )
@@ -342,6 +343,7 @@ private fun List<MinecraftVersion>.filterVersions(
         release = versionFilter.release,
         snapshot = versionFilter.snapshot,
         aprilFools = versionFilter.aprilFools,
+        rustEdition = versionFilter.rustEdition,
         old = versionFilter.old
     )
 }.filter { version ->
@@ -398,6 +400,13 @@ private fun VersionHeader(
                             onVersionFilterChange(versionFilter.copy(aprilFools = versionFilter.aprilFools.not()))
                         },
                         text = stringResource(R.string.download_game_type_april_fools)
+                    )
+                    VersionTypeItem(
+                        selected = versionFilter.rustEdition,
+                        onClick = {
+                            onVersionFilterChange(versionFilter.copy(rustEdition = versionFilter.rustEdition.not()))
+                        },
+                        text = stringResource(R.string.download_game_type_rust_edition)
                     )
                     VersionTypeItem(
                         selected = versionFilter.old,
@@ -621,6 +630,14 @@ private fun getVersionComponents(
                 painterResource(R.drawable.img_diamond_block),
                 stringResource(R.string.download_game_type_april_fools),
                 stringResource(R.string.url_wiki_minecraft_game_snapshot, urlSuffix),
+                summary
+            )
+        }
+        MinecraftVersion.Type.RustEdition -> {
+            Quadruple(
+                painterResource(R.drawable.img_minecraft),
+                stringResource(R.string.download_game_type_rust_edition),
+                stringResource(R.string.url_wiki_minecraft_game_release, urlSuffix),
                 summary
             )
         }
